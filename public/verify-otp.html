@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | OA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --primary-color: #2563eb;
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+        }
+
+        .otp-card {
+            background: var(--bg-secondary);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            max-width: 400px;
+            width: 100%;
+            margin: auto;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .otp-input {
+            letter-spacing: 8px;
+            font-size: 32px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .otp-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: none;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .timer-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 15px;
+        }
+
+        #resend-link {
+            text-decoration: none;
+            font-weight: 600;
+            display: none;
+            color: var(--primary-color);
+        }
+
+        h3 {
+            color: var(--text-primary) !important;
+        }
+
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+
+        /* Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-12px); }
+            20%, 40%, 60%, 80% { transform: translateX(12px); }
+        }
+
+        .shake {
+            animation: shake 0.8s ease-in-out;
+        }
+
+        /* Error Message Styling */
+        .otp-error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: none;
+            border: 1px solid #fecaca;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .otp-error.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="otp-card" id="otpCard">
+        <h3 class="fw-bold mb-3" style="color: #1e293b; font-size: 1.5rem;">2-Factor Authentication</h3>
+        <p class="text-muted small mb-4">Enter the 6-digit code sent to your email</p>
+        <div class="otp-error" id="otpError">
+            <i class="fa-solid fa-circle-exclamation me-2"></i>
+            <div>
+                <strong style="display: block; margin-bottom: 4px;">Invalid OTP</strong>
+                <span id="otpErrorMessage" style="font-size: 0.85rem;"></span>
+            </div>
+        </div>
+        <form id="otpForm">
+            <div class="mb-4">
+                <input type="text" id="otpInput" name="otp" class="form-control otp-input" maxlength="6"
+                    placeholder="000000" required autofocus>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 btn-lg fw-bold py-2" style="border-radius: 10px;">Verify
+                & Proceed</button>
+        </form>
+
+        <div class="timer-text">
+            <span id="countdown-wrapper">Resend code in <span id="timer" class="fw-bold text-dark">60</span>s</span>
+            <a href="javascript:location.reload()" id="resend-link" class="text-primary">Resend OTP</a>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 60;
+        const timerSpan = document.getElementById('timer');
+        const countdownWrapper = document.getElementById('countdown-wrapper');
+        const resendLink = document.getElementById('resend-link');
+
+        const timerInterval = setInterval(() => {
+            timeLeft--;
+            timerSpan.textContent = timeLeft;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                countdownWrapper.style.display = 'none';
+                resendLink.style.display = 'inline';
+            }
+        }, 1000);
+
+        // Handle OTP form submission
+        document.getElementById('otpForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const otp = document.getElementById('otpInput').value;
+            const errorDiv = document.getElementById('otpError');
+            const errorMsg = document.getElementById('otpErrorMessage');
+            const otpCard = document.getElementById('otpCard');
+            const submitButton = document.querySelector('#otpForm button[type="submit"]');
+
+            // Disable button and change to grey
+            submitButton.disabled = true;
+            submitButton.style.background = '#9ca3af';
+            submitButton.style.borderColor = '#9ca3af';
+            submitButton.style.cursor = 'not-allowed';
+            submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Verifying...';
+
+            try {
+                const response = await fetch('/verify-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ otp })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    window.location.href = '/dashboard';
+                } else {
+                    // Re-enable button on error
+                    submitButton.disabled = false;
+                    submitButton.style.background = 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)';
+                    submitButton.style.borderColor = '#2563eb';
+                    submitButton.style.cursor = 'pointer';
+                    submitButton.innerHTML = 'Verify & Proceed';
+
+                    // Show error with shake animation
+                    errorMsg.textContent = data.message || 'Invalid OTP. Please try again.';
+                    errorDiv.classList.add('show');
+                    otpCard.classList.add('shake');
+                    
+                    // Remove shake class after animation
+                    setTimeout(() => {
+                        otpCard.classList.remove('shake');
+                    }, 800);
+
+                    // Clear OTP field for retry
+                    document.getElementById('otpInput').value = '';
+                    document.getElementById('otpInput').focus();
+                }
+            } catch (error) {
+                // Re-enable button on error
+                submitButton.disabled = false;
+                submitButton.style.background = 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)';
+                submitButton.style.borderColor = '#2563eb';
+                submitButton.style.cursor = 'pointer';
+                submitButton.innerHTML = 'Verify & Proceed';
+
+                errorMsg.textContent = 'Error verifying OTP. Please try again.';
+                errorDiv.classList.add('show');
+                otpCard.classList.add('shake');
+                setTimeout(() => {
+                    otpCard.classList.remove('shake');
+                }, 800);
+                console.error(error);
+            }
+        });
+
+        // Hide error when user starts typing
+        document.getElementById('otpInput').addEventListener('focus', function() {
+            document.getElementById('otpError').classList.remove('show');
+        });
+    </script>
+    <script src="/image-error-handler.js"></script>
+</body>
+
+</html>

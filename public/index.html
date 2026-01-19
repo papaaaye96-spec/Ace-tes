@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Assessments| Company Screening Prep</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e293b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f0f2f5;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e5e7eb;
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn-login {
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn-login:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-btn-signup {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 10px;
+            transition: background-color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-btn-signup:hover {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin: 20px 0 40px;
+        }
+
+        /* Graphic Placeholder */
+        .hero-graphic {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .test-card {
+            border-left: 5px solid var(--primary-color);
+            background: var(--bg-secondary);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        /* Modal styling for dark mode */
+        .modal-content {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-content h3 {
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            background-color: var(--bg-primary);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            background-color: var(--bg-primary);
+            border-color: var(--primary-color);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .alert {
+            background-color: var(--bg-tertiary);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .alert-warning {
+            background-color: rgba(255, 165, 0, 0.1);
+            border-color: rgba(255, 165, 0, 0.3);
+            color: var(--text-primary);
+        }
+
+        /* Text color overrides for dark mode */
+        h1,
+        h3 {
+            color: var(--text-primary) !important;
+        }
+
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+
+        .text-dark {
+            color: var(--text-primary) !important;
+        }
+
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+
+        /* Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-12px); }
+            20%, 40%, 60%, 80% { transform: translateX(12px); }
+        }
+
+        .shake {
+            animation: shake 0.8s ease-in-out;
+        }
+
+        /* Error Message Styling */
+        .login-error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            display: none;
+            border: 1px solid #fecaca;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- NEW LEGAL ACCORDION STYLES --- */
+        .legal-container {
+            max-width: 800px;
+            margin: 60px auto 20px auto;
+            padding: 0 20px;
+        }
+
+        .accordion-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: left;
+            outline: none;
+            font-size: 1rem;
+            transition: 0.4s;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .accordion-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .accordion-btn.active {
+            background-color: var(--bg-tertiary);
+            border-color: var(--primary-color);
+        }
+
+        .accordion-btn i.fa-chevron-down {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-btn.active i.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .panel {
+            padding: 0 18px;
+            background-color: var(--bg-primary);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 5px;
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+        }
+
+        .panel-content {
+            padding: 20px 0;
+        }
+
+        .panel h4 {
+            font-size: 1rem;
+            color: var(--text-primary) !important;
+            margin-bottom: 8px;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+        
+        .panel h4:first-child {
+            margin-top: 0;
+        }
+
+        .contact-row {
+            display: flex;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .contact-row i {
+            width: 30px;
+            color: var(--primary-color);
+        }
+
+        /* Company Logo Grid Styles */
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .company-logo-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .company-logo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-logo-card img {
+            max-width: 80px;
+            filter: grayscale(20%);
+        }
+
+        .company-logo-card:hover img {
+            filter: grayscale(0%);
+        }
+
+        .floating-container {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Footer Links for Razorpay Compliance */
+        .footer-link {
+            color: #999999;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        .footer-link:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+
+<body>
+    <div style="flex: 1;">
+        <nav class="navbar sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand fw-bold fs-3 text-primary" href="#">O<span class="text-dark">A</span></a>
+            <div>
+                <a href="#" class="nav-btn-login" data-bs-toggle="modal" data-bs-target="#loginModal">Sign In</a>
+                <a href="/register-page" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Master the <span class="text-primary">Online Assessments</span></h1>
+                    <p class="hero-subtitle">Real coding questions and OA patterns from the world's most innovative tech
+                        companies. Updated for the 2026 hiring season.</p>
+                    <div class="d-flex gap-3">
+                        <a href="/view-as-guest" class="btn btn-primary btn-lg px-5">View Questions</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="floating-container">
+                        <div class="company-grid">
+                            <div class="company-logo-card">
+                                <img src="https://img.icons8.com/color/48/google-logo.png" alt="Google">
+                            </div>
+                            <div class="company-logo-card">
+                                <img src="https://img.icons8.com/color/48/amazon.png" alt="Amazon">
+                            </div>
+                            <div class="company-logo-card">
+                                <img src="https://img.icons8.com/color/48/microsoft.png" alt="Microsoft">
+                            </div>
+                            <div class="company-logo-card">
+                                <img src="https://img.icons8.com/ios-filled/50/000000/mac-os.png" alt="Apple">
+                            </div>
+                            <div class="company-logo-card">
+                                <img src="https://img.icons8.com/color/48/meta.png" alt="Meta">
+                            </div>
+                            <div class="company-logo-card">
+                                <img src="https://img.icons8.com/color/48/netflix.png" alt="Netflix">
+                            </div>
+                        </div>
+                        <p class="text-center mt-4 text-muted fw-bold">+ 300 more top-tier companies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="legal-container" id="policies">
+        <button class="accordion-btn">
+            <span><i class="fa-solid fa-headset me-2"></i> Contact Us</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="panel">
+            <div class="panel-content">
+                <div class="contact-row">
+                    <i class="fa-solid fa-envelope"></i>
+                    <a href="mailto:papaaaye96@gmail.com" style="text-decoration:none; color:inherit;">papaaaye96@gmail.com</a>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-solid fa-phone"></i>
+                    <a href="tel:8658641080" style="text-decoration:none; color:inherit;">8658641080</a>, 
+                    <a href="tel:8288077702" style="text-decoration:none; color:inherit; margin-left:5px;">8288077702</a>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Business Hours: 3:00 PM to 3:00 AM</span>
+                </div>
+                <div class="contact-row">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Odisha, India</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="accordion-btn" id="policy-btn">
+            <span><i class="fa-solid fa-file-contract me-2"></i> Policies & FAQs</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="panel" id="policy-panel">
+            <div class="panel-content">
+                <h4 id="shipping">Shipping & Delivery Policy</h4>
+                <p>For international and domestic buyers, orders are processed immediately. As this is a digital product, no physical goods are shipped. Course access is delivered via email and dashboard within <strong>0-2 hours</strong> (usually instant) of payment confirmation.</p>
+                
+                <h4 id="refund">Cancellations & Refund Policy</h4>
+                <p>Due to the digital nature of the content (immediate access to all premium questions and solutions), <strong>all sales are final.</strong> We strictly do not offer refunds or cancellations once payment is completed.</p>
+                
+                <h4 id="terms">Terms of Access & Devices</h4>
+                <p>Your premium account is for personal use only. You may access the platform on one device at a time. To switch devices, you must log out from the first device before logging in to the new one.</p>
+                
+                <h4 id="privacy">Privacy Policy</h4>
+                <p>We respect your privacy. Your contact details (email/phone) are used solely for login verification and support. We do not store credit card or banking details.</p>
+            </div>
+        </div>
+    </section>
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4">
+                <h3 class="fw-bold">Join OA</h3>
+                <form action="/register" method="POST">
+                    <div class="mb-3"><input type="email" name="email" class="form-control py-2" placeholder="Email"
+                            required></div>
+                    <div class="mb-3"><input type="password" name="password" class="form-control py-2"
+                            placeholder="Password" required></div>
+                    <div class="mb-3"><input type="text" name="mobile" class="form-control py-2"
+                            placeholder="Mobile Number" required></div>
+                    <div class="alert alert-warning p-2" style="font-size: 0.85rem;">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Note:</strong> To prevent account sharing, you can only be logged in on one device at a
+                        time.
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4" id="loginForm">
+                <h3 class="fw-bold">Welcome Back</h3>
+                <div class="login-error" id="loginError">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>
+                    <div>
+                        <strong style="display: block; margin-bottom: 4px;">Invalid Credentials</strong>
+                        <span id="errorMessage" style="font-size: 0.85rem;"></span>
+                    </div>
+                </div>
+                <form id="loginFormElement">
+                    <div class="mb-3"><input type="email" name="email" class="form-control py-2" placeholder="Email"
+                            required></div>
+                    <div class="mb-3"><input type="password" name="password" class="form-control py-2"
+                            placeholder="Password" required></div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Send OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/image-error-handler.js"></script>
+    <script>
+        // --- ACCORDION LOGIC ---
+        const acc = document.getElementsByClassName("accordion-btn");
+        
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                const panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        }
+        
+        // Function to open policies from footer links
+        function openPolicies() {
+            const btn = document.getElementById('policy-btn');
+            const panel = document.getElementById('policy-panel');
+            if (!btn.classList.contains('active')) {
+                btn.classList.add('active');
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+            // Scroll to the policies section
+            document.getElementById('policies').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // Login form handler
+        document.getElementById('loginFormElement').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = this.querySelector('input[name="email"]').value;
+            const password = this.querySelector('input[name="password"]').value;
+            const errorDiv = document.getElementById('loginError');
+            const errorMsg = document.getElementById('errorMessage');
+            const formContainer = document.getElementById('loginForm');
+            const submitButton = this.querySelector('button[type="submit"]');
+
+            // Disable button and change to grey
+            submitButton.disabled = true;
+            submitButton.style.background = '#9ca3af';
+            submitButton.style.borderColor = '#9ca3af';
+            submitButton.style.cursor = 'not-allowed';
+            submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Processing...';
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const text = await response.text();
+
+                if (response.ok && text.includes('2-Factor Authentication')) {
+                    // Credentials correct - redirect to OTP page
+                    document.open();
+                    document.write(text);
+                    document.close();
+                } else {
+                    // Credentials incorrect - re-enable button
+                    submitButton.disabled = false;
+                    submitButton.style.background = 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)';
+                    submitButton.style.borderColor = '#2563eb';
+                    submitButton.style.cursor = 'pointer';
+                    submitButton.innerHTML = 'Send OTP';
+
+                    // Show error with shake animation
+                    errorMsg.textContent = text || 'Invalid email or password. Please try again.';
+                    errorDiv.classList.add('show');
+                    formContainer.classList.add('shake');
+                    
+                    // Remove shake class after animation
+                    setTimeout(() => {
+                        formContainer.classList.remove('shake');
+                    }, 800);
+
+                    // Clear password field for retry
+                    this.querySelector('input[name="password"]').value = '';
+                    this.querySelector('input[name="email"]').focus();
+                }
+            } catch (error) {
+                // Re-enable button on error
+                submitButton.disabled = false;
+                submitButton.style.background = 'linear-gradient(135deg, #2563eb 0%, #1e40af 100%)';
+                submitButton.style.borderColor = '#2563eb';
+                submitButton.style.cursor = 'pointer';
+                submitButton.innerHTML = 'Send OTP';
+
+                errorMsg.textContent = 'An error occurred. Please try again.';
+                errorDiv.classList.add('show');
+                formContainer.classList.add('shake');
+                setTimeout(() => {
+                    formContainer.classList.remove('shake');
+                }, 800);
+            }
+        });
+
+        // Hide error when user starts typing
+        document.querySelectorAll('#loginFormElement input').forEach(input => {
+            input.addEventListener('focus', function() {
+                document.getElementById('loginError').classList.remove('show');
+            });
+        });
+    </script>
+    </div>
+
+    <footer style="background: #000000; border-top: 1px solid #333333; padding: 40px 0;">
+        <div class="container text-center">
+            <div style="margin-bottom: 20px;">
+                <a href="javascript:void(0)" onclick="openPolicies()" class="footer-link">Shipping & Delivery</a>
+                <span style="color: #333;">|</span>
+                <a href="javascript:void(0)" onclick="openPolicies()" class="footer-link">Cancellation & Refund</a>
+                <span style="color: #333;">|</span>
+                <a href="javascript:void(0)" onclick="openPolicies()" class="footer-link">Terms & Conditions</a>
+                <span style="color: #333;">|</span>
+                <a href="javascript:void(0)" onclick="openPolicies()" class="footer-link">Privacy Policy</a>
+            </div>
+            
+            <p style="color: #ffffff; margin: 0; font-size: 1rem;">
+                Made with <span style="color: #ef4444;">❤️</span> trusted by thousands of students
+            </p>
+            <p style="color: #999999; margin-top: 10px; font-size: 0.9rem;">
+                © 2025 OA. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

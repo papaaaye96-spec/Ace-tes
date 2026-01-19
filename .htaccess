@@ -1,0 +1,5 @@
+PassengerAppRoot /home/u584423190/domains/onlineassessments.tech/public_html
+PassengerAppType node
+PassengerNodejs /opt/alt/alt-nodejs24/root/bin/node
+PassengerStartupFile index.js
+PassengerBaseURI /

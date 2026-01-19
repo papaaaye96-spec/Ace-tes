@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - OA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary: #0A84FF;
+            --primary-hover: #0066CC;
+            --primary-light: #E3F0FF;
+            --secondary: #5AC8FA;
+            --success: #34C759;
+            --warning: #FF9500;
+            --danger: #FF3B30;
+
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F8F9FA;
+            --bg-tertiary: #F0F2F5;
+            --text-primary: #1F2937;
+            --text-secondary: #6B7280;
+            --text-tertiary: #9CA3AF;
+            --border-color: #E5E7EB;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            padding: 20px 0;
+        }
+
+        .register-wrapper {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* LEFT SIDE - FORM */
+        .register-container {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            flex: 1;
+            min-width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        .register-container h2 {
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            padding: 0;
+            transition: color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* Back Button styling like premium.html */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: white;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .back-button:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--primary-color);
+        }
+
+        .register-container p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+            color: white;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-register:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .login-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* RIGHT SIDE - PRICING */
+        .pricing-section {
+            flex: 1;
+            min-width: 400px;
+        }
+
+        .pricing-header {
+            margin-bottom: 30px;
+        }
+
+        .pricing-header h3 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .pricing-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .pricing-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pricing-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.free {
+            border-color: var(--border-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .pricing-card.premium {
+            border-color: #2563eb;
+            box-shadow: 0 10px 40px rgba(37, 99, 235, 0.15);
+            background: linear-gradient(135deg, #f0f7ff 0%, var(--bg-primary) 100%);
+        }
+
+        .pricing-card.premium::before {
+            content: "MOST POPULAR";
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 5px 15px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .plan-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .plan-description {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        .price-currency {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        .price-period {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list i {
+            color: #10b981;
+            font-size: 1.1rem;
+        }
+
+        .features-list.not-included i {
+            color: var(--border-color);
+        }
+
+        .features-list.not-included li {
+            color: var(--border-color);
+        }
+
+        .not-included li {
+            text-decoration: line-through;
+        }
+
+        .plan-button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .plan-button.free {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .plan-button.free:hover {
+            background: #e2e8f0;
+        }
+
+        .plan-button.premium {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+        }
+
+        .plan-button.premium:hover {
+            opacity: 0.95;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .register-wrapper {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .register-container,
+            .pricing-section {
+                min-width: auto;
+            }
+        }
+
+        .section-divider {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-12px); }
+            20%, 40%, 60%, 80% { transform: translateX(12px); }
+        }
+
+        .shake {
+            animation: shake 0.8s ease-in-out;
+        }
+
+        .login-error.show {
+            display: block !important;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="javascript:history.back()" class="back-button">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+    </a>
+
+    <div class="register-wrapper">
+        <!-- LEFT SIDE - REGISTRATION FORM -->
+        <div class="register-container">
+            <h2>Create Your Account</h2>
+            <p>Join thousands of students mastering coding interviews</p>
+
+            <form method="POST" action="/register">
+                <!-- Email -->
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+                </div>
+
+                <!-- Full Name -->
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="fullName" class="form-control" placeholder="John Doe" required>
+                </div>
+
+                <!-- Mobile -->
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="tel" name="mobile" class="form-control" placeholder="+91 9876543210"
+                        pattern="[0-9\+\-\s]{10,}" required>
+                </div>
+
+                <!-- College -->
+                <div class="form-group">
+                    <label class="form-label">College/University</label>
+                    <input type="text" name="college" class="form-control" placeholder="Your College Name">
+                </div>
+
+                <!-- Year of Study -->
+                <div class="form-group">
+                    <label class="form-label">Year of Study</label>
+                    <select name="yearOfStudy" class="form-control">
+                        <option value="">Select Year</option>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                        <option value="Graduate">Graduate</option>
+                    </select>
+                </div>
+
+                <!-- GitHub -->
+                <div class="form-group">
+                    <label class="form-label">GitHub Profile (Optional)</label>
+                    <input type="url" name="github" class="form-control" placeholder="https://github.com/username">
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="form-group">
+                    <label class="form-label">LinkedIn Profile (Optional)</label>
+                    <input type="url" name="linkedin" class="form-control"
+                        placeholder="https://linkedin.com/in/username">
+                </div>
+
+                <!-- Instagram -->
+                <div class="form-group">
+                    <label class="form-label">Instagram (Optional)</label>
+                    <input type="url" name="instagram" class="form-control"
+                        placeholder="https://instagram.com/username">
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirmPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-register">Create Free Account</button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Login here</a>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE - PRICING -->
+        <div class="pricing-section">
+            <div class="pricing-header">
+                <h3>Choose Your Plan</h3>
+                <p>Unlock your coding interview potential</p>
+            </div>
+
+            <div class="pricing-cards">
+                <!-- FREE PLAN -->
+                <div class="pricing-card free">
+                    <div class="plan-name"><i class="fa-solid fa-star me-2" style="color: #f59e0b;"></i>Free Plan</div>
+                    <p class="plan-description">Get started with limited access</p>
+                    <div class="plan-price">
+                        <span class="price-amount">$0</span>
+                        <span class="price-period">Forever</span>
+                    </div>
+
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> Access to 1 question per company</li>
+                        <li><i class="fa-solid fa-check"></i> Basic filtering & search</li>
+                        <li><i class="fa-solid fa-check"></i> Company-wise grouping</li>
+                        <li><i class="fa-solid fa-check"></i> Track solved problems</li>
+                        <li><i class="fa-solid fa-check"></i> Bookmark problems</li>
+                        <li><i class="fa-solid fa-check"></i> Community leaderboard</li>
+                    </ul>
+
+                    <ul class="features-list not-included">
+                        <li><i class="fa-solid fa-times"></i> Access to all questions</li>
+                        <li><i class="fa-solid fa-times"></i> Premium support</li>
+                    </ul>
+
+                    <a href="/view-as-guest" class="plan-button free" style="display: inline-block;">Continue Free</a>
+                </div>
+
+                <!-- PREMIUM PLAN -->
+                <div class="pricing-card premium">
+                    <div class="plan-name"><i class="fa-solid fa-crown me-2" style="color: #2563eb;"></i>Premium Plan
+                    </div>
+                    <p class="plan-description">Unlock all questions & features</p>
+                    <div class="plan-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">100</span>
+                        <span class="price-period">One-time</span>
+                    </div>
+
+                    <ul class="features-list">
+                        <li><i class="fa-solid fa-check"></i> Access to ALL questions</li>
+                        <li><i class="fa-solid fa-check"></i> Advanced filtering & search</li>
+                        <li><i class="fa-solid fa-check"></i> Company-wise grouping</li>
+                        <li><i class="fa-solid fa-check"></i> Track solved problems</li>
+                        <li><i class="fa-solid fa-check"></i> Bookmark problems</li>
+                        <li><i class="fa-solid fa-check"></i> Community leaderboard</li>
+                        <li><i class="fa-solid fa-check"></i> Priority support</li>
+                    </ul>
+
+                    <button onclick="upgradeToPayment()" class="plan-button premium"><i
+                            class="fa-solid fa-crown me-2"></i>Upgrade to Premium</button>
+                </div>
+            </div>
+
+            <div
+                style="margin-top: 25px; padding: 15px; background: #f0f7ff; border-radius: 8px; border-left: 4px solid #2563eb;">
+                <p style="margin: 0; color: #1e40af; font-size: 0.85rem; font-weight: 600;">
+                    <i class="fa-solid fa-shield-check me-2"></i>
+                    One-time payment. No recurring charges. Lifetime access.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function upgradeToPayment() {
+            // Check if form is filled
+            const email = document.querySelector('input[name="email"]').value;
+            const fullName = document.querySelector('input[name="fullName"]').value;
+            const mobile = document.querySelector('input[name="mobile"]').value;
+            const password = document.querySelector('input[name="password"]').value;
+            const confirmPassword = document.querySelector('input[name="confirmPassword"]').value;
+
+            if (!email || !fullName || !mobile || !password || !confirmPassword) {
+                alert('Please fill in all required fields first');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+
+            // First register the user, then open Razorpay payment
+            try {
+                const registerResponse = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email,
+                        fullName,
+                        mobile,
+                        college: document.querySelector('input[name="college"]').value,
+                        yearOfStudy: document.querySelector('select[name="yearOfStudy"]').value,
+                        github: document.querySelector('input[name="github"]').value,
+                        linkedin: document.querySelector('input[name="linkedin"]').value,
+                        instagram: document.querySelector('input[name="instagram"]').value,
+                        password
+                    })
+                });
+
+                const registerResult = await registerResponse.json();
+
+                if (!registerResult.success) {
+                    alert(registerResult.error || 'Registration failed');
+                    return;
+                }
+
+                // Now open Razorpay payment
+                initiateRazorpayPayment(email);
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            }
+        }
+
+        async function initiateRazorpayPayment(email) {
+            const button = document.querySelector('.plan-button.premium');
+            const originalText = button.innerHTML;
+            button.innerHTML = "<i class='fa-solid fa-spinner fa-spin me-2'></i>Processing...";
+            button.disabled = true;
+
+            try {
+                // 1. Create Order on Server
+                const orderResponse = await fetch('/create-order', { method: 'POST' });
+                const order = await orderResponse.json();
+
+                if (!order.orderId) {
+                    throw new Error('Failed to create payment order');
+                }
+
+                // 2. Razorpay Options
+                const options = {
+                    "key": "rzp_live_S5hWNjR0jvY7Es", // Test Key ID
+                    "amount": order.amount,
+                    "currency": "INR",
+                    "order_id": order.orderId,
+                    "name": "OA Premium",
+                    "description": "Premium Lifetime Access - ₹149",
+                    "prefill": {
+                        "email": email
+                    },
+                    "handler": async function (response) {
+                        // 3. Verify Payment on Server
+                        const verifyRes = await fetch('/verify-payment', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature
+                            })
+                        });
+
+                        const result = await verifyRes.json();
+                        if (result.success) {
+                            button.innerHTML = "<i class='fa-solid fa-check me-2'></i>Payment Successful!";
+                            button.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+                            alert("🎉 Payment successful! You are now a Premium member. Redirecting to dashboard...");
+                            // Redirect to dashboard
+                            setTimeout(() => {
+                                window.location.href = "/dashboard";
+                            }, 2000);
+                        } else {
+                            throw new Error(result.error || 'Verification failed');
+                        }
+                    },
+                    "theme": { "color": "#2563eb" },
+                    "modal": {
+                        "ondismiss": function () {
+                            button.innerHTML = originalText;
+                            button.disabled = false;
+                        }
+                    }
+                };
+
+                const rzp1 = new Razorpay(options);
+                rzp1.open();
+
+            } catch (err) {
+                console.error('Payment Error:', err);
+                alert("❌ Error: " + err.message);
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+    </script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/image-error-handler.js"></script>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4" id="loginForm" style="background-color: #f8fafc; color: #1e293b; border: 1px solid #e5e7eb;">
+                <h3 class="fw-bold">Welcome Back</h3>
+                <div class="login-error" id="loginError" style="background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9rem; display: none; border: 1px solid #fecaca;">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i>
+                    <div>
+                        <strong style="display: block; margin-bottom: 4px;">Invalid Credentials</strong>
+                        <span id="errorMessage" style="font-size: 0.85rem;"></span>
+                    </div>
+                </div>
+                <form id="loginFormElement">
+                    <div class="mb-3"><input type="email" name="email" class="form-control py-2" placeholder="Email" style="background-color: #ffffff; border-color: #e5e7eb; color: #1e293b;" required></div>
+                    <div class="mb-3"><input type="password" name="password" class="form-control py-2" placeholder="Password" style="background-color: #ffffff; border-color: #e5e7eb; color: #1e293b;" required></div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" style="background: #2563eb;">Send OTP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Login form handler
+        document.getElementById('loginFormElement').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = this.querySelector('input[name="email"]').value;
+            const password = this.querySelector('input[name="password"]').value;
+            const errorDiv = document.getElementById('loginError');
+            const errorMsg = document.getElementById('errorMessage');
+            const formContainer = document.getElementById('loginForm');
+            const submitButton = this.querySelector('button[type="submit"]');
+
+            // Disable button and change to grey
+            submitButton.disabled = true;
+            submitButton.style.background = '#9ca3af';
+            submitButton.style.borderColor = '#9ca3af';
+            submitButton.style.cursor = 'not-allowed';
+            submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Processing...';
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const text = await response.text();
+
+                if (response.ok && text.includes('2-Factor Authentication')) {
+                    // Credentials correct - redirect to OTP page
+                    document.open();
+                    document.write(text);
+                    document.close();
+                } else {
+                    // Credentials incorrect - re-enable button
+                    submitButton.disabled = false;
+                    submitButton.style.background = '#2563eb';
+                    submitButton.style.borderColor = '#2563eb';
+                    submitButton.style.cursor = 'pointer';
+                    submitButton.innerHTML = 'Send OTP';
+
+                    // Show error with shake animation
+                    errorMsg.textContent = text || 'Invalid email or password. Please try again.';
+                    errorDiv.classList.add('show');
+                    if (formContainer) formContainer.classList.add('shake');
+                    
+                    // Remove shake class after animation
+                    setTimeout(() => {
+                        if (formContainer) formContainer.classList.remove('shake');
+                    }, 800);
+
+                    // Clear password field for retry
+                    this.querySelector('input[name="password"]').value = '';
+                    this.querySelector('input[name="email"]').focus();
+                }
+            } catch (error) {
+                // Re-enable button on error
+                submitButton.disabled = false;
+                submitButton.style.background = '#2563eb';
+                submitButton.style.borderColor = '#2563eb';
+                submitButton.style.cursor = 'pointer';
+                submitButton.innerHTML = 'Send OTP';
+
+                errorMsg.textContent = 'An error occurred. Please try again.';
+                errorDiv.classList.add('show');
+                if (formContainer) formContainer.classList.add('shake');
+                setTimeout(() => {
+                    if (formContainer) formContainer.classList.remove('shake');
+                }, 800);
+            }
+        });
+
+        // Hide error when user starts typing
+        document.querySelectorAll('#loginFormElement input').forEach(input => {
+            input.addEventListener('focus', function() {
+                document.getElementById('loginError').classList.remove('show');
+            });
+        });
+    </script>
+</body>
+
+</html>

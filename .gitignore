@@ -1,0 +1,13 @@
+node_modules/
+.builds/
+tmp/
+stderr.log
+.env
+.DS_Store
+*.db
+good_img_1/
+good_img_2/
+good_img_3/
+good_img_4/
+good_img_5/
+company_logos/"
